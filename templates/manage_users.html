@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Manage Users</h3>
+
+<a href="/add_user" class="btn btn-primary mb-3">Add User</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td>{{ user[3] }}</td>
+            <td>
+                {% if user[0] != session['user_id'] %}
+                <a href="/delete_user/{{ user[0] }}" 
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure?')">
+                   Delete
+                </a>
+                {% else %}
+                <span class="text-muted">Current User</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

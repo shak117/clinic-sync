@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome, {{ clinic_name }} 👋</h2>
+
+{% if session['role'] == 'admin' %}
+<a href="/add_doctor" class="btn btn-primary mt-3">Add Doctor</a>
+{% endif %}
+<a href="/add_patient" class="btn btn-success mt-3 ms-2">Add Patient</a>
+<a href="/add_appointment" class="btn btn-warning mt-3 ms-2">Book Appointment</a>
+{% if session['role'] == 'admin' %}
+<a href="/manage_users" class="btn btn-dark mt-2">Manage Users</a>
+{% endif %}
+
+
+<hr>
+<p>
+    Logged in as:
+    {% if session['role'] == 'admin' %}
+        <span class="badge bg-primary">Admin</span>
+    {% else %}
+        <span class="badge bg-secondary">Receptionist</span>
+    {% endif %}
+</p>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td>{{ user[3] }}</td>
+            <td>
+                {% if user[0] != session['user_id'] %}
+                <a href="/delete_user/{{ user[0] }}" 
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure?')">
+                   Delete
+                </a>
+                {% else %}
+                <span class="text-muted">Current User</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<!-- DOCTORS SECTION -->
+<h4 class="mt-4">Your Doctors</h4>
+
+{% if doctors %}
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor[0] }}</td>
+            <td>{{ doctor[1] }}</td>
+            <td>{{ doctor[2] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No doctors added yet.</p>
+
+{% endif %}
+
+<hr>
+
+<!-- PATIENTS SECTION -->
+<h4>Your Patients</h4>
+
+View History
+</a>
+
+{% if patients %}
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient[0] }}</td>
+            <td>{{ patient[1] }}</td>
+            <td>{{ patient[2] }}</td>
+            <td>
+                <a href="/patient_history/{{ patient[0] }}" class="btn btn-sm btn-secondary">View History</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No patients added yet.</p>
+{% endif %}
+
+<hr>
+<hr>
+<h4 class="mt-4">🔔 Upcoming Reminders</h4>
+
+{% if today_appointments %}
+<div class="alert alert-danger">
+    <strong>Today's Appointments:</strong>
+    <ul>
+        {% for appt in today_appointments %}
+        <li>{{ appt[1] }} with Dr. {{ appt[0] }} at {{ appt[2] }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if tomorrow_appointments %}
+<div class="alert alert-warning">
+    <strong>Tomorrow's Appointments:</strong>
+    <ul>
+        {% for appt in tomorrow_appointments %}
+        <li>{{ appt[1] }} with Dr. {{ appt[0] }} at {{ appt[2] }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% if missed_appointments %}
+<div class="alert alert-danger">
+    <strong>⚠ Missed Appointments:</strong>
+    <ul>
+        {% for appt in missed_appointments %}
+        <li>
+            {{ appt[1] }} missed appointment with Dr. {{ appt[0] }}
+            on {{ appt[2] }} at {{ appt[3] }}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<!-- APPOINTMENTS SECTION -->
+<!-- APPOINTMENTS SECTION -->
+<h4>Your Appointments</h4>
+
+{% if appointments %}
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        {% for appt in appointments %}
+        <tr class="
+            {% if appt[3] == today %}
+                table-danger
+            {% elif appt[3] == tomorrow %}
+                table-warning
+            {% endif %}
+        ">
+            <td>{{ appt[0] }}</td>
+            <td>{{ appt[1] }}</td>
+            <td>{{ appt[2] }}</td>
+            <td>{{ appt[3] }}</td>
+            <td>{{ appt[4] }}</td>
+
+            <td>
+                {% if appt[5] == 'Scheduled' %}
+                    <span class="badge bg-warning text-dark">{{ appt[5] }}</span>
+                {% elif appt[5] == 'Completed' %}
+                    <span class="badge bg-success">{{ appt[5] }}</span>
+                {% else %}
+                    <span class="badge bg-danger">{{ appt[5] }}</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="/complete/{{ appt[0] }}" class="btn btn-sm btn-success">Complete</a>
+                <a href="/cancel/{{ appt[0] }}" class="btn btn-sm btn-danger">Cancel</a>
+                <a href="/add_report/{{ appt[0] }}" class="btn btn-sm btn-info">Add Report</a>
+                <a href="/delete_appointment/{{ appt[0] }}" 
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('Delete this appointment?')">
+   🗑 Delete
+</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No appointments booked yet.</p>
+{% endif %}
+
+{% endblock %}

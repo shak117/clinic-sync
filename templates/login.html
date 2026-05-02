@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Clinic Login</h3>
+
+<form method="POST" action="{{ url_for('login') }}">
+    <input type="email" name="email" placeholder="Email" class="form-control mb-3" required>
+    <input type="password" name="password" placeholder="Password" class="form-control mb-3" required>
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+<a href="{{ url_for('register') }}">Create Account</a>
+
+{% endblock %}

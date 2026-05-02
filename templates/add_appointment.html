@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Book Appointment</h3>
+
+<form method="POST">
+
+    <label>Doctor</label>
+    <select name="doctor_id" class="form-control mb-3" required>
+        {% for doctor in doctors %}
+        <option value="{{ doctor[0] }}">{{ doctor[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Patient</label>
+    <select name="patient_id" class="form-control mb-3" required>
+        {% for patient in patients %}
+        <option value="{{ patient[0] }}">{{ patient[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Date</label>
+    <input type="date" name="appointment_date" class="form-control mb-3" required>
+
+    <label>Time</label>
+    <input type="time" name="appointment_time" class="form-control mb-3" required>
+
+    <button type="submit" class="btn btn-primary">Book Appointment</button>
+</form>
+
+<a href="/dashboard">Back</a>
+
+{% endblock %}

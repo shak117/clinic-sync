@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Add Patient</h3>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Patient Name" class="form-control mb-3" required>
+    <input type="text" name="phone" placeholder="Phone Number" class="form-control mb-3" required>
+    <input type="email" name="email" placeholder="Email" class="form-control mb-3">
+    <button type="submit" class="btn btn-success">Add Patient</button>
+</form>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+{% endblock %}
